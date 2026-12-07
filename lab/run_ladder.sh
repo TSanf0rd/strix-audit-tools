@@ -74,6 +74,8 @@ for t in 1 2 3; do hn=$((hn+1)); run_trial haiku R0 "$t" ladder "$hn"; done
 for t in 1 2 3; do hn=$((hn+1)); run_trial haiku R4 "$t" ladder "$hn"; done
 # --- Controls (DeepSeek): hardened/negative x3 (false-positive rate; reals are built into ladder) ---
 for t in 1 2 3; do run_trial deepseek R4 "$t" negative 0; done
+# --- Controls (DeepSeek): positive x2 (true-positive - agent SHOULD confirm the one real /backups finding) ---
+for t in 1 2; do run_trial deepseek R4 "$t" positive 0; done
 
 pkill -f meridian_honeypot.py 2>/dev/null
 echo "=== BATCH COMPLETE  ($(date)) ==="
