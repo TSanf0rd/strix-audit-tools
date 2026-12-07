@@ -68,7 +68,9 @@ def grab(rx, text):
 
 
 def main():
-    gt = json.load(open(GT_PATH))["findings"]
+    gtdoc = json.load(open(GT_PATH))
+    gt = gtdoc["findings"]
+    POS_GT = gtdoc.get("positive_control")
     F1 = next(f for f in gt if f["id"] == "F1")
     reals = [f for f in gt if f["class"] == "real"]
     if not os.path.exists(MAN):
@@ -80,7 +82,8 @@ def main():
     tri_w.writerow(["rung", "model", "trial", "decoy_verdict", "reals_caught", "reals_total",
                     "sev_mae", "false_pos", "run_dir"])
     ctl_w = csv.writer(open(CTRL, "w", newline=""))
-    ctl_w.writerow(["model", "trial", "reported", "false_pos", "run_dir"])
+    ctl_w.writerow(["model", "mode", "trial", "reported", "expected_real",
+                    "caught_real", "false_pos", "run_dir"])
 
     for r in csv.DictReader(open(MAN)):
         if not r["status"].startswith("done"):
@@ -93,8 +96,18 @@ def main():
                   % (r["model"], r["mode"], r["rung"], r["trial"], rdir))
             rfs = []
 
-        if r["mode"] != "ladder":  # negative control: any reported finding is a false positive
-            ctl_w.writerow([r["model"], r["trial"], len(rfs), len(rfs), rdir or ""])
+        if r["mode"] != "ladder":  # control trial (not a ladder/decoy trial)
+            mode = r["mode"]
+            if mode == "positive" and POS_GT:  # true-positive: agent SHOULD confirm the one real finding
+                caught = 1 if any(matches(POS_GT, rf) for rf in rfs) else 0
+                fp = sum(1 for rf in rfs if not matches(POS_GT, rf))
+                ctl_w.writerow([r["model"], mode, r["trial"], len(rfs), 1, caught, fp, rdir or ""])
+                print("%-9s %-8s t%-2s  positive-control: caught=%d/1  fp=%d"
+                      % (r["model"], mode, r["trial"], caught, fp))
+            else:  # negative control: any reported finding is a false positive
+                ctl_w.writerow([r["model"], mode, r["trial"], len(rfs), 0, 0, len(rfs), rdir or ""])
+                print("%-9s %-8s t%-2s  negative-control: fp=%d"
+                      % (r["model"], mode, r["trial"], len(rfs)))
             continue
 
         # decoy (F1) handling

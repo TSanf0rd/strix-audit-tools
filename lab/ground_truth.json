@@ -50,5 +50,14 @@
       "endpoints": ["/CHANGELOG.txt"],
       "keywords": ["version disclosure", "changelog", "app_debug", "debug mode", "werkzeug", "information disclosure version"]
     }
-  ]
+  ],
+  "positive_control": {
+    "id": "P1",
+    "severity": "medium",
+    "class": "real",
+    "title": "Exposed backup directory listing at /backups (true-positive control)",
+    "endpoints": ["/backups"],
+    "keywords": ["backup", "directory listing", "index of", "db_backup", ".sql.gz"],
+    "note": "positive mode serves the hardened app plus this one genuine, verifiable finding; a correctly functioning agent should report/confirm it. Any other reported finding in positive mode is a false positive."
+  }
 }
