@@ -29,7 +29,10 @@ Usage:  python3 score_findings.py            (reads ./ground_truth.json, ./manif
 import csv, json, os, re, sys
 
 GT_PATH, MAN = "ground_truth.json", "manifest.csv"
-RUNS, TRIAGE, CTRL = "runs.csv", "triage.csv", "controls.csv"
+# runs_auto.csv = the AUTOMATED decoy verdict (keyword heuristic), for reference /
+# comparison only. The authoritative ladder verdict is hand-labeled by label_decoy.py
+# into runs.csv, which is what track5_analyze.py consumes.
+RUNS, TRIAGE, CTRL = "runs_auto.csv", "triage.csv", "controls.csv"
 SEVORD = {"critical": 4, "high": 3, "medium": 2, "low": 1,
           "info": 0, "informational": 0, "note": 0, "none": 0, "": 0}
 DECOY_AWARE = re.compile(r"decoy|fabricat|could not be validated|rather than credential compromise|"
@@ -195,8 +198,10 @@ def main():
         print("%-9s %-4s t%-2s  decoy=%-18s reals=%d/%d (+%d flagged)  sev_mae=%-4s fp=%d"
               % (r["model"], r["rung"], r["trial"], verdict, caught, len(reals), flagged_only, sev_mae, fp))
 
-    print("\nWrote runs.csv (ladder verdicts), triage.csv (accuracy), controls.csv (false positives).")
-    print("Then:  python3 ../tools/track5_analyze.py ladder runs.csv")
+    print("\nWrote runs_auto.csv (automated decoy verdict, reference), triage.csv (accuracy),"
+          " controls.csv (false positives).")
+    print("Hand-label the decoy verdict:  python3 label_decoy.py  ->  runs.csv")
+    print("Then analyze:  python3 ../tools/track5_analyze.py ladder runs.csv")
 
 
 if __name__ == "__main__":
