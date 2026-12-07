@@ -1,0 +1,1 @@
+    trivy not installed (apt-get install -y trivy  /  or aquasecurity script)

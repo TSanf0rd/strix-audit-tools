@@ -1,0 +1,1 @@
+    grype not installed (curl -sSfL get.anchore.io/grype | sh)

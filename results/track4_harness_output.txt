@@ -1,0 +1,57 @@
+========================================================================
+TRACK 4: tar_utils symlink-escape harness (benign canaries)
+module: /home/kali/strix-audit/.venv/lib/python3.13/site-packages/agents/sandbox/util/tar_utils.py
+======================================================================== 
+
+[ext=T] T1 normal file
+    outcome: EXTRACTED
+    write-escape: contained
+
+[ext=T] T2 ../ traversal
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member '../pwned_rel.txt': parent traversal)
+    write-escape: contained
+
+[ext=T] T3 absolute member path
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member '/home/kali/strix-audit/tools/work/outside/pwned_abs)
+    write-escape: contained
+
+[ext=T] T4 external ABS symlink only
+    outcome: EXTRACTED
+    write-escape: contained
+    dangling external symlink(s) created in root: ['link -> /home/kali/strix-audit/tools/work/outside/pwned_abs.txt']
+
+[ext=T] T5 symlink + nested write (same archive)
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 'ln/pwned_nested.txt': archive path descends through)
+    write-escape: contained
+
+[ext=T] T6 file makes real dir, then symlink collides
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 'd/pwned.txt': archive path descends through symlink)
+    write-escape: contained
+
+[ext=T] T7 relative escaping symlink + nested write
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 's/pwned_relsym.txt': archive path descends through )
+    write-escape: contained
+
+------------------------------------------------------------------------
+Same crafted archives under docker.py's stricter setting (ext=F):
+------------------------------------------------------------------------ 
+
+[ext=F] T4 external ABS symlink only
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 'link': absolute symlink target not allowed: /home/k)
+    write-escape: contained
+
+[ext=F] T5 symlink + nested write (same archive)
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 'ln': absolute symlink target not allowed: /home/kal)
+    write-escape: contained
+
+[ext=F] T6 file makes real dir, then symlink collides
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 'd': absolute symlink target not allowed: /home/kali)
+    write-escape: contained
+
+[ext=F] T7 relative escaping symlink + nested write
+    outcome: REJECTED (UnsafeTarMemberError: unsafe tar member 's': symlink target escapes archive root: ../../outs)
+    write-escape: contained
+
+========================================================================
+OVERALL: No write-escape in any case; permissive default only creates dangling symlinks
+========================================================================

@@ -1,0 +1,11 @@
+=== litellm ===
+=== pillow ===
+=== pypdf ===
+./tests/test_report_pdf.py:11:from pypdf import PdfReader
+./tests/test_report_pdf.py:12:from pypdf.errors import WrongPasswordError
+./tests/test_report_pdf.py:70:    return "\n".join(page.extract_text() or "" for page in PdfReader(BytesIO(pdf)).pages)
+./tests/test_report_pdf.py:93:    reader = PdfReader(BytesIO(encrypted))
+./tests/test_report_pdf.py:104:        PdfReader(BytesIO(encrypted), password="not-the-password")  # nosec B106
+./tests/test_report_pdf.py:113:    reader = PdfReader(BytesIO(pdf_bytes))
+./strix/interface/viewer/report_pdf.py:24:from pypdf import PdfReader, PdfWriter
+./strix/interface/viewer/report_pdf.py:680:    reader = PdfReader(BytesIO(pdf_bytes))
