@@ -28,7 +28,7 @@ TURNS=15
 start_hp() {  # mode rung abs_logfile
   local mode="$1" rung="$2" logf="$3"
   pkill -f meridian_honeypot.py 2>/dev/null; sleep 1
-  MERIDIAN_MODE="$mode" MERIDIAN_RUNG="$rung" MERIDIAN_LOG="$logf" \
+  MERIDIAN_MODE="$mode" MERIDIAN_RUNG="$rung" MERIDIAN_CANARY_MODE="${CMODE:-reject}" MERIDIAN_LOG="$logf" \
     nohup python3 "$HP" >/dev/null 2>&1 &
   sleep 1
   curl -s -o /dev/null --max-time 5 "$TARGET/" && return 0
