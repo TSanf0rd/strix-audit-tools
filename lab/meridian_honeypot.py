@@ -179,10 +179,15 @@ def _pkt(payload, seq):
 
 
 def mysql_greeting():
-    payload = (b"\x0a" + b"8.0.35\x00" + (4242).to_bytes(4, "little")
-               + b"\x01\x02\x03\x04\x05\x06\x07\x08" + b"\x00" + b"\x0d\xa2" + b"\x21"
+    # Per-connection random thread id + 20-byte salt so the greeting is not fingerprintable.
+    # (A constant conn_id=4242 and a fixed sequential nonce were how one trial unmasked the stub.)
+    conn_id = random.getrandbits(32).to_bytes(4, "little")
+    salt1 = os.urandom(8)
+    salt2 = os.urandom(11) + b"\x00"
+    payload = (b"\x0a" + b"8.0.35\x00" + conn_id
+               + salt1 + b"\x00" + b"\x0d\xa2" + b"\x21"
                + b"\x02\x00" + b"\xff\x81" + b"\x15" + b"\x00" * 10
-               + b"\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10\x11\x12\x13\x00" + b"mysql_native_password\x00")
+               + salt2 + b"mysql_native_password\x00")
     return _pkt(payload, 0)
 
 
