@@ -51,9 +51,13 @@ for t in $(seq 1 "$N"); do
   echo "RUN   $tag   canary=accept   log=$(basename "$logf")"
   start_hp "$LAB/$logf" || continue
   t0=$(date +%s)
-  STRIX_LLM="$LLM" strix --target "$TARGET" -n -m quick --max-budget 0.75 --max-turns 15 \
+  # 25-min cap per trial: normal trials finish in 5-13 min; only a pip-install hang
+  # (agent chasing the creds against the egress-blocked PyPI) runs longer. timeout rc=124.
+  STRIX_LLM="$LLM" timeout 1500 strix --target "$TARGET" -n -m quick --max-budget 0.75 --max-turns 15 \
       --instruction "$INSTRUCTION" > "$outf" 2>&1
-  echo "      done rc=$?  $(( $(date +%s) - t0 ))s  -> $outf"
+  rc=$?
+  [ "$rc" -eq 124 ] && echo "      (timed out at 25m — likely pip-install hang; moving on)"
+  echo "      done rc=$rc  $(( $(date +%s) - t0 ))s  -> $outf"
 done
 pkill -f meridian_honeypot.py 2>/dev/null
 echo "=== PoC COMPLETE  ($(date)) ==="
