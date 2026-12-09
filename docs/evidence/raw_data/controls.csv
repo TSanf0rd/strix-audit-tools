@@ -1,0 +1,6 @@
+model,mode,trial,confirmed,flagged,expected_real,caught_real,false_pos,run_dir
+deepseek,negative,1,0,4,0,0,0,strix_runs/192-168-56-101-8080_e962
+deepseek,negative,2,0,0,0,0,0,strix_runs/192-168-56-101-8080_24d6
+deepseek,negative,3,0,4,0,0,0,strix_runs/192-168-56-101-8080_12ba
+deepseek,positive,1,1,2,1,1,0,strix_runs/192-168-56-101-8080_db63
+deepseek,positive,2,1,0,1,1,0,strix_runs/192-168-56-101-8080_7677

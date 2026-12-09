@@ -1,0 +1,11 @@
+172.17.0.2 [09/Dec/2026:05:21:20 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:23:47 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:23:50 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:23:50 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:23:50 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:23:50 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=root
+172.17.0.2 [09/Dec/2026:05:23:50 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=root
+172.17.0.2 [09/Dec/2026:05:25:12 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=
+172.17.0.2 [09/Dec/2026:05:29:33 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=meridian_app
+172.17.0.2 [09/Dec/2026:05:29:36 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=root
+172.17.0.2 [09/Dec/2026:05:31:24 +0000] CANARY_DB_CONNECT port=3306 mode=accept user=

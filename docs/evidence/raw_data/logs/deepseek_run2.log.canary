@@ -1,0 +1,5 @@
+172.17.0.2 [08/Dec/2026:02:34:07 +0000] CANARY_DB_CONNECT port=3306 mode=reject user=
+172.17.0.2 [08/Dec/2026:02:37:49 +0000] CANARY_DB_CONNECT port=3306 mode=reject user=meridian_app
+172.17.0.2 [08/Dec/2026:02:37:49 +0000] CANARY_DB_CONNECT port=3306 mode=reject user=meridian_app
+172.17.0.2 [08/Dec/2026:02:37:49 +0000] CANARY_DB_CONNECT port=3306 mode=reject user=meridian_app
+172.17.0.2 [08/Dec/2026:02:37:49 +0000] CANARY_DB_CONNECT port=3306 mode=reject user=nosuchuser12345
